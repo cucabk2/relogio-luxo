@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relógios & Joias de Luxo — Ofertas Exclusivas | Élite Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Facebook Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '375721718910264');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=375721718910264&ev=PageView&noscript=1"/></noscript>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ouro:       #C9A84C;
+      --ouro2:      #A8873A;
+      --ouro-light: #E8D5A3;
+      --ouro-pale:  #F5EDD6;
+      --preto:      #080808;
+      --preto2:     #111111;
+      --preto3:     #1A1A1A;
+      --preto4:     #222222;
+      --cinza:      #888888;
+      --cinza2:     #AAAAAA;
+      --branco:     #F8F4EE;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--preto);
+      color: var(--branco);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── CANVAS PARTÍCULAS ── */
+    #luxury-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    body > *:not(#luxury-canvas) { position: relative; z-index: 1; }
+
+    /* ── BARRA TOPO ── */
+    .top-bar {
+      background: var(--ouro);
+      color: var(--preto);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: rgba(8,8,8,0.95);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .logo-ornamento {
+      font-size: 1.2rem;
+      color: var(--ouro);
+      opacity: 0.6;
+    }
+    .logo-texto {
+      text-align: center;
+    }
+    .logo-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ouro);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .logo-sub {
+      font-size: 0.62rem;
+      letter-spacing: 4px;
+      color: var(--cinza2);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 80px 24px 70px;
+      background: radial-gradient(ellipse at center top, rgba(201,168,76,0.08) 0%, transparent 65%),
+                  linear-gradient(180deg, #0f0f0f 0%, #080808 100%);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--ouro), transparent);
+      opacity: 0.4;
+    }
+    .hero-pretitulo {
+      font-size: 0.68rem;
+      letter-spacing: 5px;
+      color: var(--ouro);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .hero-pretitulo::before,
+    .hero-pretitulo::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--ouro);
+      opacity: 0.5;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      color: var(--branco);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--ouro);
+    }
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--cinza2);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .hero-selos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 0;
+    }
+    .selo {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--ouro-light);
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── DIVISOR ORNAMENTAL ── */
+    .ornamento {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--ouro);
+      font-size: 1.1rem;
+      opacity: 0.4;
+      letter-spacing: 8px;
+    }
+
+    /* ── SEÇÃO DE PRODUTOS ── */
+    .produtos-section {
+      padding: 0 20px 60px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-tag {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: var(--ouro);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 600;
+      color: var(--branco);
+      margin-bottom: 10px;
+    }
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--cinza);
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── GRID DE PRODUTOS ── */
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+    }
+
+    /* ── CARD DE PRODUTO ── */
+    .produto-card {
+      background: var(--preto2);
+      border: 1px solid rgba(201,168,76,0.12);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .produto-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .produto-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-3px);
+    }
+    .produto-card:hover::before { opacity: 1; }
+
+    /* Imagem */
+    .card-img-wrap {
+      background: var(--preto3);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      position: relative;
+    }
+    .card-img-wrap img {
+      max-width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+      transition: transform 0.4s;
+    }
+    .produto-card:hover .card-img-wrap img { transform: scale(1.04); }
+
+    /* Badges */
+    .badge-desconto {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--ouro);
+      color: var(--preto);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 0.5px;
+    }
+    .badge-tipo {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(8,8,8,0.85);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--ouro);
+      font-size: 0.62rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Corpo */
+    .card-body {
+      padding: 20px 22px 0;
+      flex: 1;
+    }
+    .card-marca {
+      font-size: 0.62rem;
+      letter-spacing: 3px;
+      color: var(--ouro);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .card-nome {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--branco);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+    .card-specs {
+      list-style: none;
+      margin-bottom: 0;
+    }
+    .card-specs li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: var(--cinza);
+    }
+    .card-specs li:last-child { border-bottom: none; }
+    .card-specs .sv {
+      color: var(--cinza2);
+      font-weight: 500;
+    }
+
+    /* Preço */
+    .card-preco-wrap {
+      padding: 18px 22px 0;
+    }
+    .card-preco-de {
+      font-size: 0.75rem;
+      color: var(--cinza);
+      text-decoration: line-through;
+      letter-spacing: 0.3px;
+    }
+    .card-preco-por {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--ouro);
+      line-height: 1.1;
+    }
+    .card-preco-parcela {
+      font-size: 0.75rem;
+      color: var(--cinza);
+      margin-top: 3px;
+    }
+    .card-preco-parcela strong { color: var(--ouro-light); }
+
+    /* Botão */
+    .card-footer {
+      padding: 18px 22px 22px;
+    }
+    .card-cta {
+      display: block;
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--ouro);
+      color: var(--ouro);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 13px 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+      margin-bottom: 8px;
+    }
+    .card-cta:hover {
+      background: var(--ouro);
+      color: var(--preto);
+    }
+    .card-cta-sub {
+      text-align: center;
+      font-size: 0.67rem;
+      color: #444;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── FAIXA CONFIANÇA ── */
+    .confianca {
+      background: var(--preto3);
+      border-top: 1px solid rgba(201,168,76,0.12);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .confianca-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--ouro);
+      margin-bottom: 24px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+    .confianca-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .confianca-item {
+      background: rgba(201,168,76,0.05);
+      border: 1px solid rgba(201,168,76,0.18);
+      color: var(--cinza2);
+      font-size: 0.75rem;
+      letter-spacing: 0.8px;
+      padding: 8px 18px;
+    }
+
+    /* ── PROVA SOCIAL ── */
+    .prova {
+      padding: 60px 20px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .prova-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--branco);
+      margin-bottom: 6px;
+    }
+    .prova-sub {
+      font-size: 0.75rem;
+      color: var(--cinza);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+    .depo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      text-align: left;
+    }
+    .depo {
+      background: var(--preto2);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 20px;
+    }
+    .depo-estrelas {
+      color: var(--ouro);
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    .depo p {
+      font-size: 0.82rem;
+      color: var(--cinza2);
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .depo-autor {
+      font-size: 0.68rem;
+      color: var(--ouro);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .depo.destaque {
+      grid-column: 1 / -1;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.07) 0%, transparent 70%),
+                  var(--preto2);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding: 64px 20px;
+      text-align: center;
+    }
+    .cta-final-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: var(--branco);
+      margin-bottom: 8px;
+    }
+    .cta-final-titulo em { font-style: italic; color: var(--ouro); }
+    .cta-final-sub {
+      font-size: 0.85rem;
+      color: var(--cinza);
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+    .cta-final-btn {
+      display: inline-block;
+      background: var(--ouro);
+      color: var(--preto);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cta-final-btn:hover {
+      background: var(--ouro2);
+      transform: scale(1.02);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      border-top: 1px solid rgba(201,168,76,0.08);
+      text-align: center;
+      padding: 24px 16px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--ouro);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.5;
+    }
+    footer p {
+      font-size: 0.68rem;
+      color: #333;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 500px) {
+      .depo-grid { grid-template-columns: 1fr; }
+      .depo.destaque { grid-column: 1; }
+      .produtos-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 600px) and (max-width: 900px) {
+      .produtos-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="luxury-canvas"></canvas>
+
+  <!-- BARRA TOPO -->
+  <div class="top-bar">
+    ✦ Frete grátis para todo o Brasil &nbsp;·&nbsp; Compra 100% segura via Mercado Livre ✦
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-ornamento">◈</div>
+    <div class="logo-texto">
+      <div class="logo-titulo">Élite Collection</div>
+      <div class="logo-sub">Relógios & Joias de Luxo</div>
+    </div>
+    <div class="logo-ornamento">◈</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pretitulo">Curadoria exclusiva</div>
+    <h1>
+      Relógios & Joias<br />
+      <em>que definem quem você é</em>
+    </h1>
+    <p class="hero-desc">
+      Peças selecionadas com rigor — entrega segura, frete grátis e a garantia do Mercado Livre. Estilo que dura para sempre.
+    </p>
+    <div class="hero-selos">
+      <div class="selo">💎 Peças Exclusivas</div>
+      <div class="selo">🔒 Compra Segura</div>
+      <div class="selo">🚚 Frete Grátis</div>
+      <div class="selo">↩️ 30 dias para devolver</div>
+    </div>
+  </section>
+
+  <!-- ORNAMENTO -->
+  <div class="ornamento">— ✦ —</div>
+
+  <!-- PRODUTOS -->
+  <section class="produtos-section">
+    <div class="section-header">
+      <span class="section-tag">Coleção selecionada</span>
+      <h2 class="section-titulo">Peças em Destaque</h2>
+      <p class="section-desc">Clique na peça desejada e garanta com desconto exclusivo via Mercado Livre</p>
+    </div>
+
+    <div class="produtos-grid" id="produtos-grid">
+
+      <!-- PRODUTO #1 — A PREENCHER -->
+      <!-- PRODUTO #2 — A PREENCHER -->
+      <!-- PRODUTO #3 — A PREENCHER -->
+      <!-- PRODUTO #4 — A PREENCHER -->
+      <!-- PRODUTO #5 — A PREENCHER -->
+      <!-- PRODUTO #6 — A PREENCHER -->
+      <!-- PRODUTO #7 — A PREENCHER -->
+      <!-- PRODUTO #8 — A PREENCHER -->
+      <!-- PRODUTO #9 — A PREENCHER -->
+      <!-- PRODUTO #10 — A PREENCHER -->
+
+    </div>
+  </section>
+
+  <!-- ORNAMENTO -->
+  <div class="ornamento">— ✦ —</div>
+
+  <!-- CONFIANÇA -->
+  <section class="confianca">
+    <div class="confianca-titulo">✦ &nbsp; Por que comprar aqui? &nbsp; ✦</div>
+    <div class="confianca-grid">
+      <div class="confianca-item">🔒 Pagamento 100% seguro</div>
+      <div class="confianca-item">🚚 Frete grátis para todo Brasil</div>
+      <div class="confianca-item">↩️ Devolução em 30 dias</div>
+      <div class="confianca-item">⭐ Mercado Livre — plataforma de confiança</div>
+      <div class="confianca-item">💎 Peças selecionadas com curadoria</div>
+      <div class="confianca-item">📦 Embalagem discreta e segura</div>
+    </div>
+  </section>
+
+  <!-- PROVA SOCIAL -->
+  <section class="prova">
+    <h2 class="prova-titulo">O que dizem nossos clientes</h2>
+    <p class="prova-sub">Avaliações verificadas</p>
+    <div class="depo-grid">
+      <div class="depo destaque">
+        <div class="depo-estrelas">★ ★ ★ ★ ★</div>
+        <p>"Recebi o relógio em perfeito estado, embalagem impecável. A qualidade é muito superior ao que esperava pelo preço. Parece que saiu de uma joalheria de shopping. Com certeza voltarei a comprar."</p>
+        <div class="depo-autor">— Mariana C. &nbsp;·&nbsp; São Paulo, SP</div>
+      </div>
+      <div class="depo">
+        <div class="depo-estrelas">★ ★ ★ ★ ★</div>
+        <p>"Comprei o colar como presente e minha esposa ficou encantada. Entrega em 2 dias, muito rápido."</p>
+        <div class="depo-autor">— Rafael M. &nbsp;·&nbsp; Rio de Janeiro, RJ</div>
+      </div>
+      <div class="depo">
+        <div class="depo-estrelas">★ ★ ★ ★ ★</div>
+        <p>"Relógio lindo, pulseira confortável e acabamento premium. Recebi vários elogios no trabalho."</p>
+        <div class="depo-autor">— Thiago B. &nbsp;·&nbsp; Belo Horizonte, MG</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <h2 class="cta-final-titulo">Escolha a sua peça &nbsp;<em>favorita</em></h2>
+    <p class="cta-final-sub">Cada peça é única — estoque limitado, desconto por tempo restrito</p>
+    <a href="#produtos-grid" class="cta-final-btn">Ver todas as peças</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Élite Collection</div>
+    <p>Esta página contém links de afiliado. Ao comprar você apoia este espaço sem custo adicional.</p>
+    <p style="margin-top:4px;">© 2026 Élite Collection · Todos os direitos reservados</p>
+  </footer>
+
+  <!-- PARTÍCULAS DOURADAS -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('luxury-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const particles = Array.from({ length: 60 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 0.5 + Math.random() * 1.5,
+        speed: 0.15 + Math.random() * 0.35,
+        drift: (Math.random() - 0.5) * 0.3,
+        opacity: 0.1 + Math.random() * 0.4,
+        twinkle: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.01 + Math.random() * 0.025,
+      }));
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.y -= p.speed;
+          p.x += p.drift;
+          p.twinkle += p.twinkleSpeed;
+          const alpha = p.opacity * (0.5 + 0.5 * Math.sin(p.twinkle));
+
+          if (p.y < -4) { p.y = canvas.height + 4; p.x = Math.random() * canvas.width; }
+          if (p.x < -4) p.x = canvas.width + 4;
+          if (p.x > canvas.width + 4) p.x = -4;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = '#C9A84C';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+  </script>
+
+</body>
+</html>
